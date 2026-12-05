@@ -7,18 +7,29 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
   function rate(d) { return Math.round((1 - d.sale / d.orig) * 100); }
+  /* 가격대 섹션(2026-12-06): 상품에 pr:1이 하나라도 있으면 판매가 오름차순으로 놓고 가격대 제목을 붙인다 */
+  var TIERS = [[10000, "1만원 이하"], [30000, "1만~3만원"], [50000, "3만~5만원"], [100000, "5만~10만원"], [Infinity, "10만원 이상"]];
+  function tierOf(d) { for (var i = 0; i < TIERS.length; i++) if (d.sale <= TIERS[i][0]) return TIERS[i][1]; return ""; }
+  function order(L) { L = L || []; return L.some(function (d) { return d.pr; }) ? L.slice().sort(function (a, b) { return a.sale - b.sale; }) : L; }
   function attrs(d) { return 'href="https://link.coupang.com/a/' + esc(d.code) + '" target="_blank" rel="sponsored nofollow noopener" data-id="' + esc(d.id) + '"'; }
 
   window.ddEvIndex = function (L) {
-    return '<ol class="xidx">' + (L || []).map(function (d, i) {
+    return '<ol class="xidx">' + order(L).map(function (d, i) {
       return '<li><a href="#x-' + esc(d.id) + '"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(d.name) +
         '</span><span class="pr">' + won(d.sale) + '</span></a></li>';
     }).join("") + "</ol>";
   };
 
   window.ddEvCards = function (L) {
-    return (L || []).map(function (d, i) {
-      var r = rate(d);
+    var O = order(L), tiered = O !== L && O.length > 0, last = "";
+    return O.map(function (d, i) {
+      var r = rate(d), t = tiered ? tierOf(d) : "", head = "";
+      if (t && t !== last) { head = '<h3 class="xtier">' + t + "</h3>"; last = t; }
+      return head + cardHtml(d, i, r);
+    }).join("");
+  };
+
+  function cardHtml(d, i, r) {
       var unit = d.n > 0 ? '<span class="punit">' + (/^\d/.test(d.unit) ? "" : "1") + esc(d.unit) + "당 <b>" + won(Math.round(d.sale / d.n)) + "</b></span>" : "";
       return '<article class="xcard" id="x-' + esc(d.id) + '"><div class="in">' +
         '<div class="xc-top"><span class="xc-no">' + (i + 1) + '</span><span class="ptag">' + esc(d.tag) + "</span>" + unit + "</div>" +
@@ -33,8 +44,7 @@
         (d.con ? '<p class="pcon">아쉬운 점 · ' + esc(d.con) + "</p>" : "") +
         '<a class="xc-cta" ' + attrs(d) + ">쿠팡에서 지금 가격 보기</a>" +
       "</div></article>";
-    }).join("");
-  };
+  }
 
   /* opts: {url, name, desc, kst:'YYYY-MM-DD', dateText:'M월 D일'} */
   window.ddEvLd = function (L, o) {
@@ -45,7 +55,7 @@
         { "@type": "ListItem", "position": 1, "name": "딱딜", "item": S },
         { "@type": "ListItem", "position": 2, "name": o.name, "item": o.url } ] },
       { "@type": "ItemList", "name": o.name + " " + (L || []).length + "가지 (" + o.dateText + " 기준)", "numberOfItems": (L || []).length,
-        "itemListElement": (L || []).map(function (d, i) { return { "@type": "ListItem", "position": i + 1, "name": d.name, "url": o.url + "#x-" + d.id }; }) }
+        "itemListElement": order(L).map(function (d, i) { return { "@type": "ListItem", "position": i + 1, "name": d.name, "url": o.url + "#x-" + d.id }; }) }
     ];
     return JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c");
   };
