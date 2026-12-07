@@ -1,7 +1,7 @@
 /* 딱딜 기획전 전용 페이지 공용 렌더러 (예: /xmas)
    - 페이지가 열릴 때 이 함수로 목록을 다시 그리고,
    - 매일 아침 갱신 작업도 같은 함수로 정적 HTML(<!--XIDX-->, <!--XSSR-->)과 JSON-LD를 만들어 넣는다.
-   데이터 형식은 메인 페이지 기획전과 같다: {id,code,name,sale,orig,img,pt,rc,ra,tag,n,unit,note,con} */
+   데이터 형식은 메인 페이지 기획전과 같다(pc가 있으면 전용 페이지 subId 링크 ddPg<Key>로 쓰고, 없으면 code): {id,code,pc,name,sale,orig,img,pt,rc,ra,tag,n,unit,note,con} */
 (function () {
   var CDN = "https://thumbnail.coupangcdn.com/thumbnails/remote/";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -11,7 +11,7 @@
   var TIERS = [[10000, "1만원 이하"], [30000, "1만~3만원"], [50000, "3만~5만원"], [100000, "5만~10만원"], [Infinity, "10만원 이상"]];
   function tierOf(d) { for (var i = 0; i < TIERS.length; i++) if (d.sale <= TIERS[i][0]) return TIERS[i][1]; return ""; }
   function order(L) { L = L || []; return L.some(function (d) { return d.pr; }) ? L.slice().sort(function (a, b) { return a.sale - b.sale; }) : L; }
-  function attrs(d) { return 'href="https://link.coupang.com/a/' + esc(d.code) + '" target="_blank" rel="sponsored nofollow noopener" data-id="' + esc(d.id) + '"'; }
+  function attrs(d) { return 'href="https://link.coupang.com/a/' + esc(d.pc || d.code) + '" target="_blank" rel="sponsored nofollow noopener" data-id="' + esc(d.id) + '"'; }
 
   window.ddEvIndex = function (L) {
     return '<ol class="xidx">' + order(L).map(function (d, i) {
