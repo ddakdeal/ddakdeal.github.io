@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>영상 속 상품 · 딱딜</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E2PZC2YRQ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-E2PZC2YRQ6');</script>
+<style>
+:root{--ink:#191f28;--sub:#6b7684;--blue:#3182f6;--bg:#f2f4f6;--card:#fff;--red:#f04452}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.w{max-width:480px;margin:0 auto;padding:16px}
+.ad{font-size:12px;color:var(--sub);background:#e8ebef;border-radius:8px;padding:8px 10px;line-height:1.5}
+h1{font-size:22px;margin:18px 0 4px}.lead{color:var(--sub);font-size:14px;margin:0 0 12px}
+.find{display:flex;gap:8px;margin:12px 0}
+.find input{flex:1;font-size:17px;padding:12px;border:1px solid #d1d6db;border-radius:12px;background:#fff}
+.find button{font-size:16px;font-weight:700;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff}
+.v{background:var(--card);border-radius:16px;margin-top:12px;padding:14px;scroll-margin-top:12px}
+.v.hit{outline:3px solid var(--blue)}
+.vh{display:flex;align-items:center;gap:10px}
+.num{background:var(--blue);color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;font-size:16px;white-space:nowrap}
+.vt{font-weight:700;font-size:16px;line-height:1.4}
+.vd{color:var(--sub);font-size:12px;margin-top:4px}
+.it{display:flex;gap:12px;align-items:center;margin-top:12px;text-decoration:none;color:inherit;border-top:1px solid #f2f4f6;padding-top:12px}
+.it img{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;background:#f2f4f6}
+.in{flex:1;min-width:0}.nm{font-size:14px;line-height:1.4}.rk{color:var(--blue);font-weight:800;margin-right:4px}
+.pr{font-weight:800;font-size:17px;margin-top:2px}.pn{color:var(--sub);font-size:12px;font-weight:400;margin-left:4px}
+.op{color:var(--sub);font-size:12px;margin-top:2px}
+.go{flex:none;background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 10px;border-radius:10px}
+.empty{color:var(--sub);text-align:center;padding:40px 0}
+.more{display:block;text-align:center;margin:20px 0 6px;color:var(--ink);font-weight:600;text-decoration:none}
+.foot{font-size:12px;color:var(--sub);text-align:center;line-height:1.6;margin-top:10px}
+</style></head><body><div class="w">
+<div class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<h1>영상 속 상품</h1>
+<p class="lead">쇼츠·릴스 끝에 나온 <b>영상 번호</b>를 찾아 주세요.</p>
+<form class="find" id="f"><input id="q" type="number" inputmode="numeric" min="1" placeholder="영상 번호 (예: 12)"><button>찾기</button></form>
+<div id="list"><div class="empty">불러오는 중…</div></div>
+<a class="more" id="more" href="https://ddakdeal.github.io/?utm_source=reels&utm_medium=hub&utm_campaign=reels">오늘의 특가 50 더 보기 →</a>
+<div class="foot">가격은 영상에 적힌 확인 날짜 기준이에요. 쿠팡에서 바뀔 수 있으니 결제 전 쿠팡 화면 가격을 확인해 주세요.</div>
+</div>
+<script>
+(function(){
+var P=new URLSearchParams(location.search);
+var s=(P.get("s")||"").toLowerCase(); if(["th","ig","yt"].indexOf(s)<0) s="th";
+var want=parseInt(P.get("n")||(location.hash||"").replace("#",""),10);
+document.getElementById("more").href+="&utm_term="+s;
+var IMG="https://thumbnail.coupangcdn.com/thumbnails/remote/230x230ex/";
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function won(n){return n.toLocaleString("ko-KR")+"원"}
+function dt(d){var p=d.split("-");return +p[1]+"/"+ +p[2]}
+function render(V){
+  var L=document.getElementById("list");
+  V=V.filter(function(v){return v.live}).sort(function(a,b){return b.n-a.n});
+  if(!V.length){L.innerHTML='<div class="empty">아직 올라온 영상이 없어요.</div>';return}
+  L.innerHTML=V.map(function(v){
+    var its=v.items.slice().sort(function(a,b){return (a.rank||0)-(b.rank||0)}).map(function(it){
+      var href=(it.links&&(it.links[s]||it.links.th))||"#";
+      return '<a class="it" href="'+href+'" target="_blank" rel="sponsored noopener" data-n="'+v.n+'" data-id="'+it.id+'" data-name="'+esc(it.name)+'" data-price="'+it.price+'">'+
+        '<img loading="lazy" src="'+IMG+it.img+'" alt="">'+
+        '<div class="in"><div class="nm">'+(it.rank?'<span class="rk">'+it.rank+'위</span>':'')+esc(it.name)+'</div>'+
+        '<div class="pr">'+won(it.price)+(it.price_note?'<span class="pn">'+esc(it.price_note)+'</span>':'')+'</div>'+
+        '<div class="op">'+esc(it.opt||"")+(it.reviews?' · 상품평 '+it.reviews.toLocaleString("ko-KR")+'개':'')+'</div></div>'+
+        '<span class="go">쿠팡 보기</span></a>';
+    }).join("");
+    return '<section class="v" id="v'+v.n+'"><div class="vh"><span class="num">#'+v.n+'</span><div><div class="vt">'+esc(v.title)+'</div>'+
+      '<div class="vd">'+dt(v.checked)+' 확인 가격</div></div></div>'+its+'</section>';
+  }).join("");
+  L.addEventListener("click",function(e){
+    var a=e.target.closest("a.it"); if(!a) return;
+    gtag("event","deal_click",{item_id:a.dataset.id,item_name:a.dataset.name,price:+a.dataset.price,section:"video_hub",reel_id:"v"+a.dataset.n,reel_src:s,transport_type:"beacon"});
+  });
+  if(want) go(want);
+}
+function go(n){
+  var el=document.getElementById("v"+n);
+  document.querySelectorAll(".v.hit").forEach(function(x){x.classList.remove("hit")});
+  if(el){el.classList.add("hit");el.scrollIntoView({behavior:"smooth"});gtag("event","hub_find",{reel_id:"v"+n,reel_src:s,found:1})}
+  else{gtag("event","hub_find",{reel_id:"v"+n,reel_src:s,found:0});alertBox(n)}
+}
+function alertBox(n){var L=document.getElementById("list");var d=document.createElement("div");d.className="empty";d.textContent="#"+n+" 영상은 아직 없거나 내려갔어요.";L.prepend(d);setTimeout(function(){d.remove()},3000)}
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var n=parseInt(document.getElementById("q").value,10);if(n)go(n)});
+fetch("videos.json",{cache:"no-store"}).then(function(r){return r.json()}).then(render).catch(function(){document.getElementById("list").innerHTML='<div class="empty">목록을 불러오지 못했어요. <a href="https://ddakdeal.github.io/">딱딜 메인</a>에서 오늘 특가를 봐 주세요.</div>'});
+})();
+</script>
+</body></html>
