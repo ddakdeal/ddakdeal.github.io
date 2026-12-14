@@ -1,1 +1,25 @@
-[]
+[
+ {
+  "n": 3,
+  "live": true,
+  "title": "리큐 세제, 1개 사면 손해",
+  "checked": "2026-12-14",
+  "format": "A",
+  "items": [
+   {
+    "id": "7235489530",
+    "name": "리큐 진한겔 하이브리드 드럼세탁기용 액상세제 플로럴 부케향 리필, 2.1L, 4개",
+    "opt": "4개 옵션 · 100ml당 137원",
+    "price": 11520,
+    "price_note": "와우할인가",
+    "reviews": 64276,
+    "img": "image/retail/images/2001621211774469-c52250ad-b1f2-4a3b-a6ba-0c60c40cdd52.png",
+    "links": {
+     "th": "https://link.coupang.com/a/jsTwgK8dIy",
+     "ig": "https://link.coupang.com/a/jsTwgK8dIy",
+     "yt": "https://link.coupang.com/a/jsTwgK8dIy"
+    }
+   }
+  ]
+ }
+]
