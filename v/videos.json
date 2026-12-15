@@ -21,5 +21,57 @@
     }
    }
   ]
+ },
+ {
+  "n": 4,
+  "live": true,
+  "title": "건조한 방 템, 후기 많은 TOP3",
+  "checked": "2026-12-15",
+  "format": "B",
+  "items": [
+   {
+    "rank": 1,
+    "id": "72986941",
+    "name": "카스 디지털 온습도계 T023",
+    "opt": "화이트 · 1개",
+    "price": 9870,
+    "reviews": 27838,
+    "img": "image/retail/images/38697928953915-170521ca-6275-4f9b-8b9b-45f905e96395.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/juym5vma2C",
+     "ig": "https://link.coupang.com/a/juym5vma2C",
+     "yt": "https://link.coupang.com/a/juym5vma2C"
+    }
+   },
+   {
+    "rank": 2,
+    "id": "8994002212",
+    "name": "SUNGOD 듀얼미스트 무선 미니 가습기 500ml",
+    "opt": "화이트 · J8",
+    "price": 18800,
+    "reviews": 7467,
+    "img": "image/vendor_inventory/308c/15c2339274eec01c661826709fa8f6d686e02661194cdfd91592a0c6d8ae.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/juym5yr7a8",
+     "ig": "https://link.coupang.com/a/juym5yr7a8",
+     "yt": "https://link.coupang.com/a/juym5yr7a8"
+    }
+   },
+   {
+    "rank": 3,
+    "id": "6744018126",
+    "name": "에어보나 대용량 통세척 무드등 초음파 가습기 3.5L (AB-A7UH)",
+    "opt": "3.5L",
+    "price": 26680,
+    "price_note": "와우할인가",
+    "reviews": 1661,
+    "img": "image/vendor_inventory/1a4e/150e8bbe68d12948da3ed4351b743e417c4d2f1d04293a2985cbd66510be.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/juym5CBg6u",
+     "ig": "https://link.coupang.com/a/juym5CBg6u",
+     "yt": "https://link.coupang.com/a/juym5CBg6u"
+    }
+   }
+  ]
  }
 ]
