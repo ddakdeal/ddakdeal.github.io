@@ -73,5 +73,28 @@
     }
    }
   ]
+ },
+ {
+  "n": 5,
+  "live": true,
+  "title": "발 핫팩, 30개 사면 손해",
+  "checked": "2026-12-17",
+  "format": "A",
+  "items": [
+   {
+    "id": "7072250210",
+    "name": "리빙공식 부착형 발난로 따뜻 핫팩 29.9g 2p, 100개",
+    "opt": "100개 옵션 · 1개당 112원",
+    "price": 22320,
+    "price_note": "와우할인가",
+    "reviews": 20863,
+    "img": "image/retail/images/59715781373214-9b8c82b0-065e-42db-94e7-960f7ffe55ef.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/jxSkqTh7Tw",
+     "ig": "https://link.coupang.com/a/jxSkqTh7Tw",
+     "yt": "https://link.coupang.com/a/jxSkqTh7Tw"
+    }
+   }
+  ]
  }
 ]
