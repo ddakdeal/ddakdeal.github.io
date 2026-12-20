@@ -6,7 +6,9 @@
   var CDN = "https://thumbnail.coupangcdn.com/thumbnails/remote/";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
-  function rate(d) { return Math.round((1 - d.sale / d.orig) * 100); }
+  function rate(d) { return d.orig > d.sale ? Math.round((1 - d.sale / d.orig) * 100) : 0; } /* 정가를 모르면(orig 0) 할인율 숨김 */
+  function md2(s) { return s ? +s.slice(5, 7) + "/" + +s.slice(8, 10) : ""; }
+  function src(d) { return /^https?:/.test(d.img || "") ? d.img : CDN + "492x492ex/" + d.img; }
   /* 가격대 섹션(2026-12-06): 상품에 pr:1이 하나라도 있으면 판매가 오름차순으로 놓고 가격대 제목을 붙인다 */
   var TIERS = [[10000, "1만원 이하"], [30000, "1만~3만원"], [50000, "3만~5만원"], [100000, "5만~10만원"], [Infinity, "10만원 이상"]];
   function tierOf(d) { for (var i = 0; i < TIERS.length; i++) if (d.sale <= TIERS[i][0]) return TIERS[i][1]; return ""; }
@@ -34,11 +36,12 @@
       return '<article class="xcard" id="x-' + esc(d.id) + '"><div class="in">' +
         '<div class="xc-top"><span class="xc-no">' + (i + 1) + '</span><span class="ptag">' + esc(d.tag) + "</span>" + unit + "</div>" +
         '<a class="xc-main" ' + attrs(d) + ">" +
-          '<div class="pthumb"><img src="' + CDN + "492x492ex/" + esc(d.img) + '" alt="' + esc(d.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>' +
+          '<div class="pthumb"><img src="' + esc(src(d)) + '" alt="' + esc(d.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>' +
           '<div class="pinfo"><h3 class="pname">' + esc(d.name) + "</h3>" +
             '<div class="price-row">' + (r > 0 ? '<span class="rate">' + r + "%</span>" : "") + '<span class="price">' + won(d.sale) + "</span></div>" +
             (r > 0 || d.pt === "wow" ? '<div class="sub">' + (r > 0 ? "<s>" + won(d.orig) + "</s>" : "") + (d.pt === "wow" ? '<span class="wow">와우가</span>' : "") + "</div>" : "") +
-            '<div class="pstar">' + (d.ra > 0 ? "<span>★</span> " + Number(d.ra).toFixed(1) + " · " : "") + "리뷰 " + Number(d.rc).toLocaleString("ko-KR") + "개</div>" +
+            (d.ra > 0 || d.rc > 0 ? '<div class="pstar">' + (d.ra > 0 ? "<span>★</span> " + Number(d.ra).toFixed(1) + " · " : "") + "리뷰 " + Number(d.rc).toLocaleString("ko-KR") + "개</div>" : "") +
+            (d.ck || d.pd ? '<div class="pdate" style="margin-top:3px;font-size:11.5px;color:#8B95A1">' + [d.ck ? "평점·리뷰 요약 " + md2(d.ck) + " 확인" : "", d.pd ? "가격 " + md2(d.pd) + " 기준" : ""].filter(Boolean).join(" · ") + "</div>" : "") +
           "</div></a>" +
         '<p class="pnote"><em>리뷰 요약</em>' + esc(d.note) + "</p>" +
         (d.con ? '<p class="pcon">아쉬운 점 · ' + esc(d.con) + "</p>" : "") +
