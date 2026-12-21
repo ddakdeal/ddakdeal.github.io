@@ -150,5 +150,59 @@
     }
    }
   ]
+ },
+ {
+  "n": 7,
+  "live": true,
+  "title": "송년 선물 고민될 때, 후기 많은 TOP3",
+  "checked": "2026-12-21",
+  "format": "B",
+  "items": [
+   {
+    "rank": 1,
+    "id": "1806706132",
+    "name": "락앤락 메트로 머그 텀블러",
+    "opt": "머그형",
+    "price": 19440,
+    "price_note": "12/21 확인 가격",
+    "reviews": 30057,
+    "img": "image/retail/images/177223763839530-4f30f9b3-f15e-4f52-88f6-c39fb1963cca.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/jEvNct7A60",
+     "ig": "https://link.coupang.com/a/jEvNct7A60",
+     "yt": "https://link.coupang.com/a/jEvNct7A60"
+    }
+   },
+   {
+    "rank": 2,
+    "id": "128467839",
+    "name": "메디플라워 보니타가든 핸드크림 6종 세트 + 쇼핑백",
+    "opt": "6종 세트 · 쇼핑백",
+    "price": 17910,
+    "price_note": "12/21 확인 가격",
+    "reviews": 9923,
+    "img": "image/retail/images/49710216976956-af299632-6172-4083-a813-34ad86d8cfe0.jpg",
+    "links": {
+     "th": "https://link.coupang.com/a/jEvNczsa5Y",
+     "ig": "https://link.coupang.com/a/jEvNczsa5Y",
+     "yt": "https://link.coupang.com/a/jEvNczsa5Y"
+    }
+   },
+   {
+    "rank": 3,
+    "id": "7977920621",
+    "name": "모레아 C타입 무선 온열 안대 (충전기 포함)",
+    "opt": "충전기 포함",
+    "price": 37900,
+    "price_note": "12/21 확인 가격",
+    "reviews": 7738,
+    "img": "image/vendor_inventory/480a/ff675fe924df6143ac0d68bb286865b9ca0a25d6587dde83be1e05002dfa.png",
+    "links": {
+     "th": "https://link.coupang.com/a/jEvNcFnH1E",
+     "ig": "https://link.coupang.com/a/jEvNcFnH1E",
+     "yt": "https://link.coupang.com/a/jEvNcFnH1E"
+    }
+   }
+  ]
  }
 ]
