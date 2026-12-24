@@ -3,8 +3,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>탄소열선 전기요 · 딱딜</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E2PZC2YRQ6"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-E2PZC2YRQ6');</script>
+<script>
+/* 내부 방문 제외: ?dd_internal=1, utm_source=claude_test·check, ddakdeal.github.io가 아닌 주소(로컬 사본)는 내부 방문으로 보고 GA4를 보내지 않는다.
+   ?dd_internal=1은 이 브라우저에 기억되고 ?dd_internal=0으로 푼다. 규칙: docs/reports/gihoek-test-plan.md (ddaki) */
+(function () {
+  var q = new URLSearchParams(location.search), v = q.get("dd_internal"), s = (q.get("utm_source") || "").toLowerCase();
+  var mark = v === "1" || s === "claude_test" || s === "check", internal = mark;
+  try {
+    if (v === "0") localStorage.removeItem("dd_internal");
+    else if (mark) localStorage.setItem("dd_internal", "1");
+    internal = localStorage.getItem("dd_internal") === "1";
+  } catch (e) {}
+  if (v === "0") internal = false;
+  if (location.hostname !== "ddakdeal.github.io") internal = true;
+  window.ddInternal = internal;
+  /* 기획전 2주 시험: 2026-12-26~2027-01-08(KST) 중 ON 날은 메인에서 새해 준비 기획전을 펼친다. 그 밖의 날은 지금 구조 그대로다. */
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  var on = ["2026-12-26", "2026-12-28", "2026-12-30", "2027-01-01", "2027-01-03", "2027-01-05", "2027-01-07"];
+  window.ddGh = day >= "2026-12-26" && day <= "2027-01-08" ? (on.indexOf(day) >= 0 ? "on" : "off") : "";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  if (window.ddGh) gtag("set", { gh_test: window.ddGh });
+  gtag("config", "G-E2PZC2YRQ6", internal ? { traffic_type: "internal" } : {});
+  if (!internal) {
+    var g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-E2PZC2YRQ6";
+    document.head.appendChild(g);
+  }
+})();
+</script>
 <style>
 :root{--ink:#191f28;--sub:#6b7684;--blue:#3182f6;--bg:#f2f4f6;--card:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
