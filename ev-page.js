@@ -1,7 +1,7 @@
 /* 딱딜 기획전 전용 페이지 공용 렌더러 (예: /xmas)
    - 페이지가 열릴 때 이 함수로 목록을 다시 그리고,
    - 매일 아침 갱신 작업도 같은 함수로 정적 HTML(<!--XIDX-->, <!--XSSR-->)과 JSON-LD를 만들어 넣는다.
-   데이터 형식은 메인 페이지 기획전과 같다(pc가 있으면 전용 페이지 subId 링크 ddPg<Key>로 쓰고, 없으면 code): {id,code,pc,name,sale,orig,img,pt,rc,ra,tag,n,unit,note,con} */
+   데이터 형식은 메인 페이지 기획전과 같다(pc가 있으면 전용 페이지 subId 링크 ddPg<Key>로 쓰고, 없으면 code): {id,code,pc,name,sale,orig,img,pt,rc,ra,tag,n,unit,note,con,nr(1이면 리뷰를 읽지 않고 상품 구성으로 쓴 설명)} */
 (function () {
   var CDN = "https://thumbnail.coupangcdn.com/thumbnails/remote/";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -41,9 +41,9 @@
             '<div class="price-row">' + (r > 0 ? '<span class="rate">' + r + "%</span>" : "") + '<span class="price">' + won(d.sale) + "</span></div>" +
             (r > 0 || d.pt === "wow" ? '<div class="sub">' + (r > 0 ? "<s>" + won(d.orig) + "</s>" : "") + (d.pt === "wow" ? '<span class="wow">와우가</span>' : "") + "</div>" : "") +
             (d.ra > 0 || d.rc > 0 ? '<div class="pstar">' + (d.ra > 0 ? "<span>★</span> " + Number(d.ra).toFixed(1) + " · " : "") + "리뷰 " + Number(d.rc).toLocaleString("ko-KR") + "개</div>" : "") +
-            (d.ck || d.pd ? '<div class="pdate" style="margin-top:3px;font-size:11.5px;color:#8B95A1">' + [d.ck ? "평점·리뷰 요약 " + md2(d.ck) + " 확인" : "", d.pd ? "가격 " + md2(d.pd) + " 기준" : ""].filter(Boolean).join(" · ") + "</div>" : "") +
+            (d.ck || d.pd ? '<div class="pdate" style="margin-top:3px;font-size:11.5px;color:#8B95A1">' + [d.ck ? (d.nr ? "평점 " : "평점·리뷰 요약 ") + md2(d.ck) + " 확인" : "", d.pd ? "가격 " + md2(d.pd) + " 기준" : ""].filter(Boolean).join(" · ") + "</div>" : "") +
           "</div></a>" +
-        '<p class="pnote"><em>리뷰 요약</em>' + esc(d.note) + "</p>" +
+        '<p class="pnote"><em>' + (d.nr ? "상품 소개" : "리뷰 요약") + '</em>' + esc(d.note) + "</p>" +
         (d.con ? '<p class="pcon">아쉬운 점 · ' + esc(d.con) + "</p>" : "") +
         '<a class="xc-cta" ' + attrs(d) + ">쿠팡에서 지금 가격 보기</a>" +
       "</div></article>";
